@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="header">
+    <text class="title">安全检查表</text>
+    <text class="subtitle">车牌：{{plateNo}} | {{checkTypeLabel}}</text>
+  </view>
+
+  <scroll-view scroll-y class="checklist-scroll">
+    <view wx:for="{{categories}}" wx:key="this" class="category-group">
+      <view class="category-title">{{item}}</view>
+      <check-item
+        wx:for="{{itemsByCategory[item]}}"
+        wx:key="itemNo"
+        itemNo="{{item.itemNo}}"
+        content="{{item.content}}"
+        standard="{{item.standard}}"
+        bindchange="onItemChange"
+      />
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+    <button class="btn-preview" bindtap="onPreview" disabled="{{!allChecked}}">预览提交</button>
+  </view>
+</view>

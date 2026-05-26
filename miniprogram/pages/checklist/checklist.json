@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "check-item": "/components/check-item/check-item"
+  },
+  "navigationBarTitleText": "安全检查"
+}
