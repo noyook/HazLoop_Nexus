@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="header">
+    <text class="title">确认提交</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">检查信息</text>
+    <view class="info-row"><text class="info-label">车牌</text><text>{{checkResult.plateNo}}</text></view>
+    <view class="info-row"><text class="info-label">检查类型</text><text>{{checkTypeLabel}}</text></view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">检查项汇总</text>
+    <view class="summary-row" wx:for="{{summary}}" wx:key="label">
+      <text class="summary-label">{{item.label}}</text>
+      <text class="summary-value {{item.type}}">{{item.count}}项</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">隐患等级预判</text>
+    <text class="hazard-level {{hazardLevel}}">{{hazardLevel === 'major' ? '重大隐患' : '一般隐患'}}</text>
+  </view>
+
+  <button class="btn-submit" bindtap="onSubmit" disabled="{{submitting}}" loading="{{submitting}}">
+    {{submitting ? '提交中...' : '确认提交'}}
+  </button>
+</view>
