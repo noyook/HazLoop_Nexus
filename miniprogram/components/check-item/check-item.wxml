@@ -1,0 +1,23 @@
+<view class="check-item">
+  <view class="item-header">
+    <text class="item-no">{{itemNo}}</text>
+    <text class="item-content">{{content}}</text>
+  </view>
+  <view class="item-standard">{{standard}}</view>
+  <view class="radio-group">
+    <label class="radio-option {{result === 'pass' ? 'active' : ''}}" bindtap="onSelect" data-value="pass">
+      <text>符合</text>
+    </label>
+    <label class="radio-option {{result === 'fail' ? 'active' : ''}}" bindtap="onSelect" data-value="fail">
+      <text>不符合</text>
+    </label>
+    <label class="radio-option {{result === 'partial' ? 'active' : ''}}" bindtap="onSelect" data-value="partial">
+      <text>部分符合</text>
+    </label>
+  </view>
+  <view class="photo-section" wx:if="{{result === 'fail'}}">
+    <text class="photo-hint">不符合项必须拍照说明</text>
+    <photo-upload binduploaded="onPhotoUploaded" />
+    <image wx:if="{{photoUrl}}" src="{{photoUrl}}" mode="aspectFit" class="photo-preview"></image>
+  </view>
+</view>
