@@ -1,0 +1,3 @@
+<picker mode="selector" range="{{plates}}" bindchange="onChange">
+  <view class="plate-picker">{{selectedPlate || '请选择车牌'}}</view>
+</picker>
