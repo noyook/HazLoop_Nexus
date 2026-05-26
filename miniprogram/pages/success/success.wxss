@@ -1,0 +1,13 @@
+.container { padding: 60rpx 30rpx; text-align: center; }
+.icon-area { margin-bottom: 30rpx; }
+.success-icon { display: inline-block; width: 120rpx; height: 120rpx; line-height: 120rpx; background: #07c160; color: #fff; font-size: 64rpx; border-radius: 50%; }
+.title { font-size: 40rpx; font-weight: 600; display: block; margin-bottom: 16rpx; }
+.desc { font-size: 28rpx; color: #999; display: block; margin-bottom: 40rpx; }
+.info-section { background: #fff; border-radius: 12rpx; padding: 30rpx; margin-bottom: 40rpx; text-align: left; }
+.info-row { display: flex; justify-content: space-between; padding: 12rpx 0; font-size: 28rpx; }
+.info-label { color: #999; }
+.info-value { color: #333; font-weight: 500; }
+.btn-copy, .btn-history, .btn-back { width: 100%; height: 80rpx; line-height: 80rpx; border-radius: 40rpx; font-size: 30rpx; margin-bottom: 20rpx; }
+.btn-copy { background: #07c160; color: #fff; }
+.btn-history { background: #fff; color: #07c160; border: 2rpx solid #07c160; }
+.btn-back { background: #f5f5f5; color: #666; }

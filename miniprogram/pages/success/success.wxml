@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="icon-area">
+    <text class="success-icon">✓</text>
+  </view>
+  <text class="title">提交成功</text>
+  <text class="desc">安全隐患检查单已提交，安全员将在企业微信内审批</text>
+
+  <view class="info-section">
+    <view class="info-row">
+      <text class="info-label">隐患编号</text>
+      <text class="info-value">{{hazardNo}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">审批单号</text>
+      <text class="info-value" bindtap="onCopyApprovalId">{{approvalId || '暂无'}}</text>
+    </view>
+  </view>
+
+  <button class="btn-copy" bindtap="onCopyApprovalId" wx:if="{{approvalId}}">复制审批单号</button>
+  <button class="btn-history" bindtap="onGoHistory">查看历史记录</button>
+  <button class="btn-back" bindtap="onGoHome">返回首页</button>
+</view>
