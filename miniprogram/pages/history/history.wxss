@@ -1,0 +1,14 @@
+.container { padding: 30rpx; }
+.header { margin-bottom: 30rpx; }
+.title { font-size: 40rpx; font-weight: 600; }
+.card { background: #fff; border-radius: 12rpx; padding: 24rpx; margin-bottom: 20rpx; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.plate-no { font-size: 32rpx; font-weight: 600; }
+.status { font-size: 24rpx; padding: 4rpx 16rpx; border-radius: 20rpx; }
+.status.发现, .status.待审批 { background: #fff7e6; color: #f90; }
+.status.审批中 { background: #e6f7ff; color: #1890ff; }
+.status.已通过 { background: #e6ffe6; color: #07c160; }
+.status.已驳回 { background: #ffe6e6; color: #e64340; }
+.card-body text { display: block; font-size: 26rpx; color: #666; padding: 4rpx 0; }
+.empty { text-align: center; padding: 80rpx 0; color: #999; font-size: 28rpx; }
+.loading { text-align: center; padding: 20rpx; color: #999; }

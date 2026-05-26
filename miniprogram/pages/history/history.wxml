@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="header">
+    <text class="title">检查历史</text>
+  </view>
+
+  <scroll-view scroll-y class="list-scroll" bindscrolltolower="onLoadMore">
+    <view wx:for="{{list}}" wx:key="hazard_no" class="card">
+      <view class="card-header">
+        <text class="plate-no">{{item.plate_no}}</text>
+        <text class="status {{item.status}}">{{statusLabel(item.status)}}</text>
+      </view>
+      <view class="card-body">
+        <text>检查类型：{{typeLabel(item.check_type)}}</text>
+        <text>提交时间：{{formatTime(item.created_at)}}</text>
+        <text wx:if="{{item.approval_id}}">审批单号：{{item.approval_id}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="empty" wx:if="{{list.length === 0 && !loading}}">
+    <text>暂无检查记录</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}"><text>加载中...</text></view>
+</view>
