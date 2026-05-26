@@ -24,7 +24,7 @@ async def wechat_mini_login(req: WechatLoginRequest):
     if "errcode" in session and session["errcode"] != 0:
         raise HTTPException(status_code=400, detail="微信登录失败")
     openid = session["openid"]
-    user = await ExternalUser.find_one(ExternalUser.openid == openid)
+    user = await ExternalUser.find_one({"openid": openid})
     if user is None:
         user = ExternalUser(openid=openid)
         await user.insert()
@@ -47,14 +47,14 @@ async def wechat_mini_bind(req: WechatBindRequest):
     if "errcode" in session and session["errcode"] != 0:
         raise HTTPException(status_code=400, detail="微信登录失败")
     openid = session["openid"]
-    user = await ExternalUser.find_one(ExternalUser.openid == openid)
+    user = await ExternalUser.find_one({"openid": openid})
     if user is None:
         user = ExternalUser(openid=openid)
     user.phone = req.phone
     if req.plate_no not in user.bound_plates:
         user.bound_plates.append(req.plate_no)
     await user.save()
-    vehicle = await Vehicle.find_one(Vehicle.plate_no == req.plate_no)
+    vehicle = await Vehicle.find_one({"plate_no": req.plate_no})
     if vehicle is None:
         vehicle = Vehicle(plate_no=req.plate_no, bound_users=[openid])
     else:

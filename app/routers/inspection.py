@@ -6,9 +6,12 @@ router = APIRouter()
 
 @router.get("/inspection-items")
 async def get_inspection_items(check_type: str = Query("daily", description="检查类型")):
-    items = await InspectionItem.find(
-        InspectionItem.check_type == check_type
-    ).to_list()
+    try:
+        items = await InspectionItem.find(
+            {"check_type": check_type}
+        ).to_list()
+    except Exception:
+        items = []
     result = [
         {
             "item_no": item.item_no,

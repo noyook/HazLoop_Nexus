@@ -1,9 +1,8 @@
-from beanie import Document
-from pydantic import Field
+from beanie import Document, Indexed
 
 
 class ExternalUser(Document):
-    openid: str = Field(unique=True, index=True)
+    openid: str = Indexed(unique=True)
     name: str = ""
     phone: str = ""
     bound_plates: list[str] = []

@@ -1,9 +1,8 @@
-from beanie import Document
-from pydantic import Field
+from beanie import Document, Indexed
 
 
 class Vehicle(Document):
-    plate_no: str = Field(unique=True, index=True)
+    plate_no: str = Indexed(unique=True)
     type: str = ""
     carrier_category: str = ""
     bound_users: list[str] = []

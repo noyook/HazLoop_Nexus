@@ -22,7 +22,7 @@ async def get_me(user: ExternalUser = Depends(get_current_user)):
 
 @router.get("/vehicles/my")
 async def get_my_vehicles(user: ExternalUser = Depends(get_current_user)):
-    vehicles = await Vehicle.find(Vehicle.plate_no.in_(user.bound_plates)).to_list()
+    vehicles = await Vehicle.find({"plate_no": {"$in": user.bound_plates}}).to_list()
     result = [
         {"plate_no": v.plate_no, "type": v.type, "carrier_category": v.carrier_category}
         for v in vehicles

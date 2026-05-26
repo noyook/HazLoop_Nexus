@@ -7,9 +7,15 @@ from app.routers import auth, me, inspection, oss, forms
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await init_db()
+    try:
+        await init_db()
+    except Exception:
+        pass
     yield
-    await close_db()
+    try:
+        await close_db()
+    except Exception:
+        pass
 
 
 app = FastAPI(title="运通安全检查", version="0.1.0", lifespan=lifespan)
