@@ -1,29 +1,29 @@
-# HazLoop_Nexus — Agent Instructions
+# HazLoop_Nexus — 代理指令
 
-## Tech Stack
+## 技术栈
 
-- **Python 3.10** (must use `python3.10` or `.venv` — system default is 3.13)
+- **Python 3.10**（必须使用 `python3.10` 或 `.venv` — 系统默认是 3.13）
 
-## Virtual Environment
+## 虚拟环境
 
 ```bash
 source .venv/bin/activate
 ```
 
-Created via `python3.10 -m venv .venv`. Always activate before running Python commands.
+通过 `python3.10 -m venv .venv` 创建。运行 Python 命令前始终激活虚拟环境。
 
-## Current State
+## 当前状态
 
-Fresh project — no application code yet. Install dependencies with `pip install` (inside venv) as they are introduced.
+全新项目 — 尚无应用程序代码。按需使用 `pip install`（在 venv 内）安装依赖。
 
-## Commands
+## 命令
 
-| Action | Command |
-|--------|---------|
-| Activate venv | `source .venv/bin/activate` |
-| Install pkg | `pip install <pkg>` |
-| Freeze deps | `pip freeze > requirements.txt` |
+| 操作 | 命令 |
+|------|------|
+| 激活 venv | `source .venv/bin/activate` |
+| 安装包 | `pip install <pkg>` |
+| 冻结依赖 | `pip freeze > requirements.txt` |
 
 ## .gitignore
 
-`.venv/` is gitignored. Never commit virtual environment or pycache.
+`.venv/` 已加入 gitignore。切勿提交虚拟环境或 pycache。
