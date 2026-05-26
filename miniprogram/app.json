@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/checklist/checklist",
+    "pages/confirm/confirm",
+    "pages/success/success",
+    "pages/history/history"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "运通安全检查",
+    "navigationBarTextStyle": "black"
+  }
+}
