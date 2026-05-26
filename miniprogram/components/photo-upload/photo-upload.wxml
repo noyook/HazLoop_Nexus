@@ -1,0 +1,6 @@
+<view class="photo-upload">
+  <button class="btn-photo" bindtap="takePhoto" disabled="{{uploading}}" loading="{{uploading}}">
+    {{uploading ? '上传中...' : '拍照上传'}}
+  </button>
+  <slot></slot>
+</view>
